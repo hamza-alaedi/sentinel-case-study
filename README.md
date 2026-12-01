@@ -41,8 +41,8 @@ can prove what it says**.
   reached us and turns red above 0.2% missing. A *two-clock rule* treats a jump as impossible only if it is impossible
   on both the device clock and the received clock.
 - **Renter risk.** The manager's 7-input model plus a measured extension; a hand-over score frozen per rental and a
-  live score that moves with confirmed events; risk lifts re-fitted on 20,633 closed rentals by iterative proportional
-  fitting with shrinkage and a time-based hold-out.
+  live score that moves with confirmed events; risk lifts re-fitted by iterative proportional fitting with shrinkage,
+  trained on older rentals and tested on later rentals the fit never saw.
 - **Customer screening.** New customers screened within ten minutes against eight public sanctions lists (UN, OFAC ×2,
   UK, EU, Canada, Australia, UAE), with a review queue and a stored screening certificate.
 - **Parts intelligence.** 29 parts-price sources, each checked against its robots.txt and terms; workshops
@@ -110,7 +110,7 @@ More detail: [docs/design-decisions.md](docs/design-decisions.md).
 | Backlog | open incidents **32,320 → 2** once every alert had to pass verification | Sep 2026 |
 | Data completeness | Found that a GPS-second unique key silently dropped readings; **375,336** November readings (~10.5%) restored and graded, now guarded nightly | 30 Nov 2026 |
 | Scale of grading | **3.58M** historical readings graded, 0.37% rejected | history backfill |
-| Risk model | separates damaged rentals at AUC **0.641** vs 0.606 for the previous model | study on 20,633 closed rentals with a time-based hold-out |
+| Risk model | on rentals it never saw, separates damaged rentals at AUC **0.641** vs 0.606 for the previous model; the top fifth of scores were damaged **1.61×** as often as a same-length rental, the bottom fifth **0.55×** | fitted on rentals before 1 Jul 2025, tested on the 2,230 after; AUC ranked within the same rental length |
 
 **Codebase** (1 Dec 2026): 3 Next.js apps · 5 workers · 15 packages · 146 Prisma models · 161 migrations · 300 API
 routes · 162 pages · **8,084 tests** in 671 files · ~424K lines of TypeScript · 2,061 commits.
