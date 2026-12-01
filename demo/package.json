@@ -1,0 +1,12 @@
+{
+  "name": "sentinel-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Clean-room demo of two Sentinel ideas: GPS reading validation and a completeness check. Synthetic data only.",
+  "type": "module",
+  "engines": { "node": ">=22.6" },
+  "scripts": {
+    "test": "node --test"
+  },
+  "license": "MIT"
+}
